@@ -1,0 +1,13 @@
+features,model,class_weight,recall,precision,f1,roc_auc,pr_auc
+no_duration,LogReg,none,0.2268,0.6561,0.3369,0.7889,0.4496
+no_duration,LogReg,balanced,0.6223,0.3502,0.4482,0.7896,0.4439
+no_duration,Tree,none,0.271,0.6044,0.3741,0.7853,0.4255
+no_duration,Tree,balanced,0.618,0.3652,0.4578,0.7796,0.4225
+no_duration,Forest,none,0.2403,0.6467,0.35,0.7883,0.4633
+no_duration,Forest,balanced,0.5857,0.4292,0.4953,0.7889,0.4637
+with_duration,LogReg,none,0.4141,0.6567,0.5078,0.9331,0.5894
+with_duration,LogReg,balanced,0.8782,0.4357,0.5824,0.9355,0.5809
+with_duration,Tree,none,0.4995,0.628,0.5554,0.9302,0.6119
+with_duration,Tree,balanced,0.927,0.4134,0.5718,0.9344,0.6132
+with_duration,Forest,none,0.3777,0.6873,0.4872,0.9419,0.6483
+with_duration,Forest,balanced,0.8618,0.4881,0.6231,0.9436,0.644

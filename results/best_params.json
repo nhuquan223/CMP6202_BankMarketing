@@ -1,0 +1,22 @@
+{
+  "LogReg": {
+    "params": {
+      "clf__C": 1
+    },
+    "cv_pr_auc": 0.4425
+  },
+  "Tree": {
+    "params": {
+      "clf__max_depth": 12,
+      "clf__min_samples_leaf": 50
+    },
+    "cv_pr_auc": 0.4273
+  },
+  "Forest": {
+    "params": {
+      "clf__max_depth": 12,
+      "clf__min_samples_leaf": 5
+    },
+    "cv_pr_auc": 0.4658
+  }
+}

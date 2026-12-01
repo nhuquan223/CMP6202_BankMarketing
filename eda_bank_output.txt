@@ -1,0 +1,247 @@
+
+======================================================================
+1. LOAD
+======================================================================
+Shape (rows, columns): (41188, 21)
+
+======================================================================
+2. SPLIT
+======================================================================
+Train: (32950, 20)  Test: (8238, 20)
+Share 'yes' -> train: 0.113 | test: 0.113
+Categorical: ['job', 'marital', 'education', 'default', 'housing', 'loan', 'contact', 'month', 'day_of_week', 'poutcome']
+Numeric: ['age', 'duration', 'campaign', 'pdays', 'previous', 'emp.var.rate', 'cons.price.idx', 'cons.conf.idx', 'euribor3m', 'nr.employed']
+
+======================================================================
+3. DATA QUALITY
+======================================================================
+Duplicate rows: 8
+Real NaN values: 0
+'unknown' per categorical column:
+            unknown_n  unknown_%
+default         6940      21.06
+education       1397       4.24
+housing          796       2.42
+loan             796       2.42
+job              265       0.80
+marital           65       0.20
+Share of pdays == 999: 0.963
+Share of duration == 0: 4 rows
+                  count     mean     std  ...      50%      75%      max
+age             32950.0    40.01   10.40  ...    38.00    47.00    98.00
+duration        32950.0   258.13  258.98  ...   180.00   319.00  4918.00
+campaign        32950.0     2.56    2.75  ...     2.00     3.00    56.00
+pdays           32950.0   962.05  187.95  ...   999.00   999.00   999.00
+previous        32950.0     0.17    0.50  ...     0.00     0.00     7.00
+emp.var.rate    32950.0     0.08    1.57  ...     1.10     1.40     1.40
+cons.price.idx  32950.0    93.58    0.58  ...    93.75    93.99    94.77
+cons.conf.idx   32950.0   -40.51    4.63  ...   -41.80   -36.40   -26.90
+euribor3m       32950.0     3.62    1.74  ...     4.86     4.96     5.04
+nr.employed     32950.0  5166.90   72.43  ...  5191.00  5228.10  5228.10
+
+[10 rows x 8 columns]
+
+======================================================================
+4. TARGET DISTRIBUTION
+======================================================================
+y
+0    29238
+1     3712
+Name: count, dtype: int64 
+ y
+0    0.887
+1    0.113
+Name: count, dtype: float64
+
+======================================================================
+5. CATEGORICAL FEATURES VS TARGET (subscription rate)
+======================================================================
+
+--- job ---
+                   n  subscription_rate
+job                                   
+student         711              0.305
+retired        1366              0.255
+unemployed      798              0.145
+admin.         8314              0.129
+unknown         265              0.125
+management     2345              0.115
+technician     5400              0.108
+self-employed  1099              0.108
+housemaid       855              0.101
+entrepreneur   1160              0.086
+services       3196              0.079
+blue-collar    7441              0.069
+
+--- marital ---
+               n  subscription_rate
+marital                           
+unknown      65              0.169
+single     9257              0.142
+married   19953              0.101
+divorced   3675              0.101
+
+--- education ---
+                         n  subscription_rate
+education                                   
+illiterate             16              0.188
+unknown              1397              0.148
+university.degree    9736              0.138
+professional.course  4192              0.113
+high.school          7596              0.107
+basic.4y             3322              0.104
+basic.6y             1865              0.084
+basic.9y             4826              0.076
+
+--- default ---
+              n  subscription_rate
+default                          
+no       26007              0.129
+unknown   6940              0.052
+yes          3              0.000
+
+--- housing ---
+              n  subscription_rate
+housing                          
+yes      17254              0.116
+unknown    796              0.113
+no       14900              0.109
+
+--- loan ---
+              n  subscription_rate
+loan                             
+unknown    796              0.113
+no       27131              0.113
+yes       5023              0.112
+
+--- contact ---
+                n  subscription_rate
+contact                            
+cellular   20908              0.147
+telephone  12042              0.053
+
+--- month ---
+            n  subscription_rate
+month                          
+dec      143              0.503
+mar      436              0.498
+sep      464              0.446
+oct      587              0.433
+apr     2085              0.205
+aug     4948              0.107
+jun     4247              0.104
+nov     3266              0.102
+jul     5763              0.092
+may    11011              0.063
+
+--- day_of_week ---
+                 n  subscription_rate
+day_of_week                         
+thu          6857              0.120
+tue          6444              0.116
+wed          6515              0.116
+fri          6322              0.109
+mon          6812              0.102
+
+--- poutcome ---
+                  n  subscription_rate
+poutcome                             
+success       1105              0.649
+failure       3429              0.144
+nonexistent  28416              0.088
+
+======================================================================
+5b. CRAMER'S V (categorical vs target)
+======================================================================
+       feature  p_value  cramers_v
+9     poutcome   0.0000     0.3205
+7        month   0.0000     0.2732
+0          job   0.0000     0.1515
+6      contact   0.0000     0.1431
+3      default   0.0000     0.0991
+2    education   0.0000     0.0709
+1      marital   0.0000     0.0578
+8  day_of_week   0.0118     0.0198
+4      housing   0.2038     0.0098
+5         loan   0.9954     0.0005
+
+======================================================================
+6. NUMERIC FEATURES
+======================================================================
+Skewness:
+ age               0.76
+duration          3.33
+campaign          4.74
+pdays            -4.89
+previous          3.85
+emp.var.rate     -0.72
+cons.price.idx   -0.23
+cons.conf.idx     0.31
+euribor3m        -0.71
+nr.employed      -1.04
+dtype: float64
+Outliers (1.5*IQR rule):
+           feature  n_outliers  outliers_%
+0             age         368        1.12
+1        duration        2366        7.18
+2        campaign        1916        5.81
+3           pdays        1226        3.72
+4        previous        4534       13.76
+5    emp.var.rate           0        0.00
+6  cons.price.idx           0        0.00
+7   cons.conf.idx         359        1.09
+8       euribor3m           0        0.00
+9     nr.employed           0        0.00
+
+======================================================================
+7. CORRELATION (numeric features and target)
+======================================================================
+Correlation with target:
+ duration          0.401
+nr.employed      -0.350
+pdays            -0.326
+euribor3m        -0.303
+emp.var.rate     -0.294
+previous          0.230
+cons.price.idx   -0.133
+campaign         -0.065
+cons.conf.idx     0.055
+age               0.029
+Name: y, dtype: float64
+
+Most correlated feature pairs:
+ emp.var.rate    euribor3m         0.972
+euribor3m       nr.employed       0.945
+emp.var.rate    nr.employed       0.906
+                cons.price.idx    0.774
+cons.price.idx  euribor3m         0.686
+pdays           previous         -0.590
+cons.price.idx  nr.employed       0.518
+previous        nr.employed      -0.503
+dtype: float64
+
+======================================================================
+8. DURATION
+======================================================================
+     count   mean    std   min    25%    50%    75%     max
+y                                                          
+0  29238.0  221.1  208.3   0.0   95.0  164.0  279.0  4918.0
+1   3712.0  549.4  397.5  63.0  252.0  448.0  737.0  4199.0
+
+======================================================================
+9. FEATURE-ENGINEERING IDEAS
+======================================================================
+                          n   rate
+previously_contacted              
+0                     31724  0.092
+1                      1226  0.636
+               n   rate
+age_group              
+(17, 25]    1343  0.208
+(25, 35]   11882  0.117
+(35, 45]   10247  0.085
+(45, 55]    6614  0.088
+(55, 65]    2371  0.149
+(65, 100]    490  0.469
+
+DONE. Figures saved in the 'figures' folder.

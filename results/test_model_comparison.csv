@@ -1,0 +1,4 @@
+model,cv_pr_auc,test_roc_auc,test_pr_auc
+LogReg,0.4425,0.801,0.4597
+Tree,0.4273,0.7997,0.4638
+Forest,0.4658,0.8149,0.4927

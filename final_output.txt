@@ -1,0 +1,59 @@
+
+======================================================================
+1. FINAL MODEL (chosen by cross-validated PR-AUC on training data)
+======================================================================
+{'LogReg': 0.4425, 'Tree': 0.4273, 'Forest': 0.4658} -> Forest
+
+======================================================================
+2. DECISION THRESHOLD (from cross-validation on training data)
+======================================================================
+Threshold maximising F1: 0.598 | highest threshold with recall >= 0.70: 0.359
+
+======================================================================
+3. TEST SET RESULTS (final model)
+======================================================================
+ROC-AUC: 0.8149 | PR-AUC: 0.4927 | share of positives in test: 0.113
+     setting  threshold  precision  recall    f1  TP   FP  FN   TN
+ default 0.5      0.500      0.428   0.630 0.510 585  783 343 6527
+      max F1      0.598      0.470   0.605 0.529 561  633 367 6677
+recall>=0.70      0.359      0.276   0.734 0.401 681 1790 247 5520
+
+Share of all subscribers found when calling only the top-scored clients:
+  top 10% of clients -> 0.478 of subscribers
+  top 20% of clients -> 0.664 of subscribers
+  top 30% of clients -> 0.734 of subscribers
+
+======================================================================
+4. ALL TUNED MODELS ON THE TEST SET
+======================================================================
+ model  cv_pr_auc  test_roc_auc  test_pr_auc
+LogReg     0.4425        0.8010       0.4597
+  Tree     0.4273        0.7997       0.4638
+Forest     0.4658        0.8149       0.4927
+
+======================================================================
+5. REFERENCE: WITH 'duration' (not realistic, for comparison only)
+======================================================================
+With duration -> ROC-AUC: 0.9503 | PR-AUC: 0.6824
+
+======================================================================
+6. FEATURE IMPORTANCE (final model)
+======================================================================
+num__nr.employed             0.1600
+num__euribor3m               0.1391
+num__emp.var.rate            0.1137
+num__cons.conf.idx           0.0710
+num__cons.price.idx          0.0590
+num__pdays_known             0.0468
+cat__poutcome_success        0.0443
+num__age                     0.0439
+cat__contact_cellular        0.0279
+num__campaign                0.0228
+cat__contact_telephone       0.0225
+cat__month_may               0.0224
+cat__poutcome_nonexistent    0.0150
+num__previous                0.0144
+cat__month_oct               0.0130
+dtype: float64
+
+DONE. Tables in 'results', figures in 'figures'.

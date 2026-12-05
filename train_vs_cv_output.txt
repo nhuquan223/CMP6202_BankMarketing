@@ -1,0 +1,31 @@
+
+======================================================================
+1. SEEN DATA: final model (Forest) fitted and scored on train.csv
+======================================================================
+Parameters from best_params.json: {'clf__max_depth': 12, 'clf__min_samples_leaf': 5}
+Train PR-AUC: 0.5854 | Train ROC-AUC: 0.8720
+
+======================================================================
+2. UNSEEN DATA (CV): 5-fold StratifiedKFold on train.csv
+======================================================================
+PR-AUC per fold: 0.4825, 0.4602, 0.4673, 0.4588, 0.4548
+CV PR-AUC: 0.4647 (+/- 0.0097) | CV ROC-AUC: 0.7961 (+/- 0.0062)
+
+======================================================================
+3. UNSEEN DATA (test): read from results/test_model_comparison.csv
+======================================================================
+Test PR-AUC: 0.4927 | Test ROC-AUC: 0.8149
+
+======================================================================
+4. TRAIN vs CV vs TEST
+======================================================================
+                    PR-AUC  PR-AUC std  ROC-AUC  ROC-AUC std  gap PR-AUC (train - x)  gap ROC-AUC (train - x)
+train (seen)        0.5854         NaN   0.8720          NaN                  0.0000                   0.0000
+CV 5-fold (unseen)  0.4647      0.0097   0.7961       0.0062                  0.1207                   0.0759
+test (unseen)       0.4927         NaN   0.8149          NaN                  0.0927                   0.0571
+
+Reference: grid search 3-fold PR-AUC 0.4658 (best_params.json)
+No-skill PR-AUC baseline (share of 'yes' in train): 0.1127
+Notes:
+- CV row: 5-fold StratifiedKFold (shuffle=True, random_state=42) on train.csv only.
+- Test row: from the single test evaluation in 03; test.csv is not read here.

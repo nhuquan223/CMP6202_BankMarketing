@@ -16,13 +16,42 @@ term deposit after a telemarketing call. All code is in Python.
 - `01_eda_bank.py` split + exploratory data analysis (training data only)
 - `02_models_bank.py` cross-validated model comparison and grid search (training data only)
 - `03_final_test_bank.py` threshold selection and final evaluation on the test set (run once)
+- `02b_compare_more_models.py` 8-model 5-fold CV comparison (training data only, added after the test evaluation)
+- `04_train_vs_cv_check.py` train vs CV vs test under/overfitting check (training data only, added after the test evaluation)
 - `figures/`, `results/` generated plots and tables
 
 ## How to run
+Run the scripts from the repository root, in this order:
+
+```bash
 pip install -r requirements.txt
+
+# 1. Split the raw data into train.csv / test.csv (stratified 80/20), then EDA on train.csv only
 python3 01_eda_bank.py > eda_bank_output.txt
+
+# 2. 5-fold CV model comparison + grid search (reads train.csv only)
 python3 02_models_bank.py
+
+# 3. Choose model and threshold by CV on train.csv, then the single evaluation on test.csv
+#    (the only script that reads test.csv; run it once)
 python3 03_final_test_bank.py
+#    Note: final_output.txt is the saved console log from the original run of 03; its section
+#    headings differ slightly from the current script, which was not re-run so that the test
+#    set is used only once.
+
+# 4. 8-model 5-fold CV comparison (reads train.csv only)
+python3 02b_compare_more_models.py | tee more_models_output.txt
+
+# 5. Train vs CV vs test under/overfitting check (reads train.csv only;
+#    test scores are read from results/test_model_comparison.csv, not from test.csv)
+python3 04_train_vs_cv_check.py
+```
+
+`02b_compare_more_models.py` and `04_train_vs_cv_check.py` were added after the test
+evaluation in `03_final_test_bank.py`. They use the training set only, to re-check the
+model choice and the degree of overfitting; they did not change the final model, its
+parameters or its decision threshold. `test.csv` is used only once, in `03_final_test_bank.py`.
+
 All random seeds are fixed (`random_state=42`).
 
 ## Notes

@@ -1,7 +1,7 @@
 # Predicting term-deposit subscription (Bank Marketing) - CMP6202
 
-Coursework project: binary classification of whether a bank client subscribes to a
-term deposit after a telemarketing call. All code is in Python.
+Coursework project: binary classification to predict, before a telemarketing call, whether a
+bank client will subscribe to a term deposit. All code is in Python.
 
 ## Dataset
 - Bank Marketing, file `bank-additional-full.csv` (41,188 rows, 20 input columns + target `y`)

@@ -29,7 +29,7 @@ pip install -r requirements.txt
 # 1. Split the raw data into train.csv / test.csv (stratified 80/20), then EDA on train.csv only
 python3 01_eda_bank.py > eda_bank_output.txt
 
-# 2. 5-fold CV model comparison + grid search (reads train.csv only)
+# 2. 5-fold CV model comparison + 3-fold grid search (reads train.csv only)
 python3 02_models_bank.py
 
 # 3. Choose model and threshold by CV on train.csv, then the single evaluation on test.csv

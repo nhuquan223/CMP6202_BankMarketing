@@ -1,3 +1,4 @@
+# Parts of this script were drafted with Claude (Anthropic) and checked/run by the author.
 import json
 import warnings
 from pathlib import Path
